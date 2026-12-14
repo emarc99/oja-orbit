@@ -6,7 +6,7 @@ Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough r
 
 | Piece | Status |
 | --- | --- |
-| `contracts/oja_orbit` — init, pay, ladder, fund, auto-repay | Tested (`cargo test -p oja_orbit`). Not deployed to testnet yet. |
+| `contracts/oja_orbit` — init, pay, ladder, fund, auto-repay, `preview_quote` | Tested, and deployed on testnet: [`CB6NYN…SG5I`](https://stellar.expert/explorer/testnet/contract/CB6NYN626D2ZDIUFATCXHRPR72ELK6U4YUHEUQMFE6BYTD6VO4E7SG5I). Deploy tx [`166e66b4…`](https://stellar.expert/explorer/testnet/tx/166e66b44be8797a4dfcdfbbfed362637fd00e3e44a3cec6531bebb065e601a8). `terms` reads `[5, 3, 2000, 500]`. |
 | Desk UI (`/`, `/desk`, `/credit`, `/advance`, `/extract`, `/attack`) | Local ledger using the same math. Not yet calling a deployed contract. |
 | NGN quote | Manual rate in the desk, plus the same median-of-five ceil used for a Reflector `prices` read. Testnet fiat `lastprice(NGN)` is null. Mainnet NGN is live. |
 | Invoice extract | Line totals are recomputed. A mismatched model total is rejected. x402 payment is not wired yet. |
@@ -22,7 +22,7 @@ npm run dev --workspace @stellar-scaffold/ui-react
 
 `npm install` needs `--ignore-scripts` on Windows. The Stellar SDK postinstall calls `yarn setup || true`, and `true` is not a Windows command.
 
-Stellar CLI 30.0.1 and the Scaffold plugin are required for contract deploy. Testnet contract IDs will be written here after the first real deploy.
+Stellar CLI 30.0.1 and the Scaffold plugin are required to rebuild. The testnet id is in `deployments/testnet.json`. `scripts/quote-ngn.ps1` prints the testnet NGN read (null) and the mainnet NGN history.
 
 Design references: `docs/design/` (landing is night-market, app pages are concrete-hall).
 

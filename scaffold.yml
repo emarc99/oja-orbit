@@ -55,3 +55,6 @@ contracts:
       local:
         type: workspace
         source: oja_orbit
+      testnet:
+        type: contract
+        source: CB6NYN626D2ZDIUFATCXHRPR72ELK6U4YUHEUQMFE6BYTD6VO4E7SG5I

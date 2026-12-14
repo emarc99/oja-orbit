@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import {
 	feeOn,
 	maxPrincipal,
+	quoteFromFeed,
 	quoteUsdc,
 	recomputeInvoice,
 	repaySlice,
@@ -35,6 +36,17 @@ assert.equal(
 
 assert.equal(quoteUsdc(4250n, 1600n, 0), (4250n * STROOPS + 1599n) / 1600n)
 assert.throws(() => quoteUsdc(4250n, 1600n, 16 * 60 * 1000))
+
+const eurPrices = [
+	107_547_021_692_921n,
+	107_546_284_458_848n,
+	107_547_096_876_316n,
+	107_548_660_675_194n,
+	107_552_737_431_134n,
+]
+const eurTimes = [1_797_267_000n, 1_797_266_700n, 1_797_266_400n, 1_797_266_100n, 1_797_265_800n]
+assert.equal(quoteFromFeed(1600n, eurPrices, eurTimes, 1_797_267_000n), 17_207_535_501n)
+assert.throws(() => quoteFromFeed(1600n, eurPrices, eurTimes, 1_797_267_000n + 901n))
 
 const good = recomputeInvoice(
 	[

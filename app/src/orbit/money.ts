@@ -49,6 +49,30 @@ export function maxPrincipal(input: {
 	return ladder < vol ? ladder : vol
 }
 
+/** Reflector `prices` are 14-decimal, newest first. USDC has 7 decimals. */
+export const PRICE_TO_STROOPS = 10_000_000n
+export const STALE_SECS = 900
+
+export function quoteFromFeed(
+	amount: bigint,
+	prices: bigint[],
+	timestamps: bigint[],
+	now: bigint,
+): bigint {
+	if (amount <= 0n || prices.length < 5 || timestamps.length < 5) {
+		throw new Error("Need five positive prices")
+	}
+	const sample = prices.slice(0, 5)
+	const times = timestamps.slice(0, 5)
+	if (sample.some((price) => price <= 0n)) throw new Error("Non-positive price")
+	const newest = times.reduce((max, ts) => (ts > max ? ts : max), 0n)
+	if (newest > now + 120n) throw new Error("Oracle timestamp is in the future")
+	if (now - newest > BigInt(STALE_SECS)) throw new Error("NGN quote is stale")
+	const sorted = [...sample].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+	const median = sorted[2]
+	return (amount * median + PRICE_TO_STROOPS - 1n) / PRICE_TO_STROOPS
+}
+
 /** NGN major units and NGN-per-USDC (both integers). Returns USDC stroops, rounded up. */
 export function quoteUsdc(ngn: bigint, ngnPerUsdc: bigint, oracleAgeMs: number): bigint {
 	if (ngn <= 0n) throw new Error("NGN amount must be positive")

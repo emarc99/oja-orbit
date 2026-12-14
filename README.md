@@ -8,7 +8,7 @@ Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough r
 | --- | --- |
 | `contracts/oja_orbit` — init, pay, ladder, fund, auto-repay | Tested (`cargo test -p oja_orbit`). Not deployed to testnet yet. |
 | Desk UI (`/`, `/desk`, `/credit`, `/advance`, `/extract`, `/attack`) | Local ledger using the same math. Not yet calling a deployed contract. |
-| NGN quote | Rounds USDC up. Rejects a rate older than 15 minutes. The Reflector feed is not wired yet. |
+| NGN quote | Manual rate in the desk, plus the same median-of-five ceil used for a Reflector `prices` read. Testnet fiat `lastprice(NGN)` is null. Mainnet NGN is live. |
 | Invoice extract | Line totals are recomputed. A mismatched model total is rejected. x402 payment is not wired yet. |
 
 ## How to run

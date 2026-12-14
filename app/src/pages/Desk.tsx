@@ -24,7 +24,11 @@ export default function Desk() {
 		<>
 			<section className="panel">
 				<h2>Merchant desk</h2>
-				<p>Price the sale in NGN. Reflector-style quote rounds USDC up and refuses a feed older than {STALE_MS / 60000} minutes.</p>
+				<p>
+					This box uses a manual NGN-per-USDC rate. Reflector testnet fiat has no NGN price
+					(`lastprice` returns null). Mainnet NGN does exist. The rate here is not a live
+					oracle read. A stale manual age still refuses the quote after {STALE_MS / 60000} minutes.
+				</p>
 				<div className="row">
 					<label>
 						Payer

@@ -106,8 +106,8 @@ async function geminiExtract(text) {
     "qty and unit are integers. total is the model's sum. Do not add prose.",
     text,
   ].join("\n")
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+  let response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -117,6 +117,20 @@ async function geminiExtract(text) {
       }),
     },
   )
+  if (response.status === 503) {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0, responseMimeType: "application/json" },
+        }),
+      },
+    )
+  }
   if (!response.ok) {
     throw new Error(`Gemini HTTP ${response.status}`)
   }

@@ -6,7 +6,7 @@ Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough r
 
 | Piece | Status |
 | --- | --- |
-| `contracts/oja_orbit` — init, pay, ladder, fund, auto-repay, `preview_quote` | Tested, and deployed on testnet: [`CB6NYN…SG5I`](https://stellar.expert/explorer/testnet/contract/CB6NYN626D2ZDIUFATCXHRPR72ELK6U4YUHEUQMFE6BYTD6VO4E7SG5I). Deploy tx [`166e66b4…`](https://stellar.expert/explorer/testnet/tx/166e66b44be8797a4dfcdfbbfed362637fd00e3e44a3cec6531bebb065e601a8). `terms` reads `[5, 3, 2000, 500]`. |
+| `contracts/oja_orbit` — init, pay, ladder, fund, auto-repay, `quote_oracle` | Tested, and deployed on testnet: [`CAVF4V…YM6M`](https://stellar.expert/explorer/testnet/contract/CAVF4V6AI2L2XWORWDIWF55VTCTOOZGNWA5XZV2K6ZA2WWGANAURYM6M). A live `quote_oracle` of 1600 EUR returned `17206400000` stroops. The same call for NGN failed closed (error 14) because testnet Reflector has no NGN price. |
 | Desk UI (`/`, `/desk`, `/credit`, `/advance`, `/extract`, `/attack`) | Local ledger using the same math. Not yet calling a deployed contract. |
 | NGN quote | Manual rate in the desk, plus the same median-of-five ceil used for a Reflector `prices` read. Testnet fiat `lastprice(NGN)` is null. Mainnet NGN is live. |
 | Invoice extract | `server/extract.mjs` charges `$0.01` testnet USDC through the OpenZeppelin x402 facilitator, asks Gemini for lines, and accepts the total only when code recomputes the same number. Unpaid calls return `402`. |

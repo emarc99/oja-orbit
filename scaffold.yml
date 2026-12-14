@@ -57,4 +57,4 @@ contracts:
         source: oja_orbit
       testnet:
         type: contract
-        source: CB6NYN626D2ZDIUFATCXHRPR72ELK6U4YUHEUQMFE6BYTD6VO4E7SG5I
+        source: CAVF4V6AI2L2XWORWDIWF55VTCTOOZGNWA5XZV2K6ZA2WWGANAURYM6M

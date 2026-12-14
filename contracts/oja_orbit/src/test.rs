@@ -1,9 +1,10 @@
 use super::*;
+use crate::reflector::{PriceData, ReflectorAsset};
 use crate::credit::fee_on;
 use soroban_sdk::{
     testutils::{Address as _, Ledger as _},
     token::{StellarAssetClient, TokenClient},
-    Address, Env, String,
+    Address, Env, String, Symbol,
 };
 
 fn setup() -> (Env, Address, Address, Address, Address) {
@@ -171,6 +172,54 @@ fn preview_quote_uses_the_ledger_clock() {
     assert_eq!(c.preview_quote(&1_600, &prices, &times), 17_207_535_501);
     env.ledger().set_timestamp(1_797_267_000 + 901);
     assert!(c.try_preview_quote(&1_600, &prices, &times).is_err());
+}
+
+#[soroban_sdk::contract]
+struct MockFeed;
+
+#[soroban_sdk::contractimpl]
+impl MockFeed {
+    pub fn prices(
+        env: Env,
+        _asset: ReflectorAsset,
+        _records: u32,
+    ) -> Option<soroban_sdk::Vec<PriceData>> {
+        Some(soroban_sdk::vec![
+            &env,
+            PriceData {
+                price: 107_547_021_692_921,
+                timestamp: 1_797_267_000,
+            },
+            PriceData {
+                price: 107_546_284_458_848,
+                timestamp: 1_797_266_700,
+            },
+            PriceData {
+                price: 107_547_096_876_316,
+                timestamp: 1_797_266_400,
+            },
+            PriceData {
+                price: 107_548_660_675_194,
+                timestamp: 1_797_266_100,
+            },
+            PriceData {
+                price: 107_552_737_431_134,
+                timestamp: 1_797_265_800,
+            },
+        ])
+    }
+}
+
+#[test]
+fn quote_oracle_reads_the_feed() {
+    let env = Env::default();
+    env.mock_all_auths();
+    env.ledger().set_timestamp(1_797_267_000);
+    let oracle = env.register(MockFeed, ());
+    let id = env.register(OjaOrbit, ());
+    let c = OjaOrbitClient::new(&env, &id);
+    let quoted = c.quote_oracle(&oracle, &Symbol::new(&env, "EUR"), &1_600);
+    assert_eq!(quoted, 17_207_535_501);
 }
 
 // Silence unused helper if the compiler keeps it.

@@ -1,10 +1,13 @@
 #![no_std]
 
 use soroban_sdk::{
-    contract, contracterror, contractimpl, contracttype, token, Address, Env, String,
+    contract, contracterror, contractimpl, contracttype, token, Address, Env, String, Symbol,
 };
 
 mod credit;
+mod reflector;
+
+use reflector::{ReflectorAsset, ReflectorClient};
 
 use credit::{
     fee_on, ladder_cap, quote_usdc, repay_slice, volume_cap, QuoteError, FEE_BPS, MIN_PAYERS,
@@ -298,17 +301,46 @@ impl OjaOrbit {
             sample[i as usize] = prices.get(i).ok_or(Error::NeedFive)?;
             times[i as usize] = timestamps.get(i).ok_or(Error::NeedFive)?;
         }
-        quote_usdc(amount, &sample, &times, env.ledger().timestamp()).map_err(|err| match err {
-            QuoteError::NeedFive => Error::NeedFive,
-            QuoteError::NonPositive => Error::BadPrice,
-            QuoteError::Stale => Error::StaleQuote,
-            QuoteError::Future => Error::FutureQuote,
-        })
+        quote_usdc(amount, &sample, &times, env.ledger().timestamp()).map_err(map_quote)
+    }
+
+    /// Read five prices from a Reflector-shaped oracle and quote `amount` of that symbol.
+    /// Testnet fiat has no NGN row, so a live NGN call fails closed.
+    pub fn quote_oracle(
+        env: Env,
+        oracle: Address,
+        symbol: Symbol,
+        amount: i128,
+    ) -> Result<i128, Error> {
+        let feed = ReflectorClient::new(&env, &oracle);
+        let prices = feed
+            .prices(&ReflectorAsset::Other(symbol), &5)
+            .ok_or(Error::NeedFive)?;
+        if prices.len() < 5 {
+            return Err(Error::NeedFive);
+        }
+        let mut sample = [0i128; 5];
+        let mut times = [0u64; 5];
+        for i in 0..5u32 {
+            let row = prices.get(i).ok_or(Error::NeedFive)?;
+            sample[i as usize] = row.price;
+            times[i as usize] = row.timestamp;
+        }
+        quote_usdc(amount, &sample, &times, env.ledger().timestamp()).map_err(map_quote)
     }
 
     pub fn terms(env: Env) -> (u32, u32, u32, u32) {
         let _ = env;
         (MIN_SALES, MIN_PAYERS, REPAY_BPS, FEE_BPS)
+    }
+}
+
+fn map_quote(err: QuoteError) -> Error {
+    match err {
+        QuoteError::NeedFive => Error::NeedFive,
+        QuoteError::NonPositive => Error::BadPrice,
+        QuoteError::Stale => Error::StaleQuote,
+        QuoteError::Future => Error::FutureQuote,
     }
 }
 

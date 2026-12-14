@@ -7,7 +7,8 @@ use soroban_sdk::{
 mod credit;
 
 use credit::{
-    fee_on, ladder_cap, repay_slice, volume_cap, FEE_BPS, MIN_PAYERS, MIN_SALES, REPAY_BPS,
+    fee_on, ladder_cap, quote_usdc, repay_slice, volume_cap, QuoteError, FEE_BPS, MIN_PAYERS,
+    MIN_SALES, REPAY_BPS,
 };
 
 const STROOPS: i128 = 10_000_000;
@@ -79,6 +80,10 @@ pub enum Error {
     Closed = 11,
     NotFound = 12,
     SelfFund = 13,
+    NeedFive = 14,
+    BadPrice = 15,
+    StaleQuote = 16,
+    FutureQuote = 17,
 }
 
 #[contract]
@@ -274,6 +279,31 @@ impl OjaOrbit {
             return Ok(0);
         }
         Ok(Self::max_principal(&m))
+    }
+
+    /// Median of the five newest Reflector samples, rounded up to USDC stroops.
+    /// `prices` and `timestamps` are newest-first. `now` is the ledger timestamp.
+    pub fn preview_quote(
+        env: Env,
+        amount: i128,
+        prices: soroban_sdk::Vec<i128>,
+        timestamps: soroban_sdk::Vec<u64>,
+    ) -> Result<i128, Error> {
+        if prices.len() < 5 || timestamps.len() < 5 {
+            return Err(Error::NeedFive);
+        }
+        let mut sample = [0i128; 5];
+        let mut times = [0u64; 5];
+        for i in 0..5u32 {
+            sample[i as usize] = prices.get(i).ok_or(Error::NeedFive)?;
+            times[i as usize] = timestamps.get(i).ok_or(Error::NeedFive)?;
+        }
+        quote_usdc(amount, &sample, &times, env.ledger().timestamp()).map_err(|err| match err {
+            QuoteError::NeedFive => Error::NeedFive,
+            QuoteError::NonPositive => Error::BadPrice,
+            QuoteError::Stale => Error::StaleQuote,
+            QuoteError::Future => Error::FutureQuote,
+        })
     }
 
     pub fn terms(env: Env) -> (u32, u32, u32, u32) {

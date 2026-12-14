@@ -145,6 +145,34 @@ fn funded_advance_splits_the_next_sale() {
     assert!(c.try_receipt(&owner, &50).is_err());
 }
 
+#[test]
+fn preview_quote_uses_the_ledger_clock() {
+    let env = Env::default();
+    env.mock_all_auths();
+    env.ledger().set_timestamp(1_797_267_000);
+    let id = env.register(OjaOrbit, ());
+    let c = OjaOrbitClient::new(&env, &id);
+    let prices = soroban_sdk::vec![
+        &env,
+        107_547_021_692_921,
+        107_546_284_458_848,
+        107_547_096_876_316,
+        107_548_660_675_194,
+        107_552_737_431_134,
+    ];
+    let times = soroban_sdk::vec![
+        &env,
+        1_797_267_000u64,
+        1_797_266_700,
+        1_797_266_400,
+        1_797_266_100,
+        1_797_265_800,
+    ];
+    assert_eq!(c.preview_quote(&1_600, &prices, &times), 17_207_535_501);
+    env.ledger().set_timestamp(1_797_267_000 + 901);
+    assert!(c.try_preview_quote(&1_600, &prices, &times).is_err());
+}
+
 // Silence unused helper if the compiler keeps it.
 #[allow(dead_code)]
 fn _touch_setup_helpers() {

@@ -122,6 +122,7 @@ fn funded_advance_splits_the_next_sale() {
     let adv_id = c.request_advance(&owner, &(10 * STROOPS));
     let owner_before = TokenClient::new(&env, &usdc).balance(&owner);
     let lender_before = TokenClient::new(&env, &usdc).balance(&lender);
+    assert!(c.try_fund_advance(&adv_id, &owner).is_err());
     c.fund_advance(&adv_id, &lender);
     assert_eq!(
         TokenClient::new(&env, &usdc).balance(&owner),
@@ -141,6 +142,7 @@ fn funded_advance_splits_the_next_sale() {
     assert!(!adv.closed);
     assert_eq!(adv.repaid, 10 * STROOPS);
     assert_eq!(adv.total_due, 10 * STROOPS + fee_on(10 * STROOPS));
+    assert!(c.try_receipt(&owner, &50).is_err());
 }
 
 // Silence unused helper if the compiler keeps it.

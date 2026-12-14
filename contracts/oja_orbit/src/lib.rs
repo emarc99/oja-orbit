@@ -77,7 +77,8 @@ pub enum Error {
     NoAdvance = 9,
     AlreadyFunded = 10,
     Closed = 11,
-    NotMerchant = 12,
+    NotFound = 12,
+    SelfFund = 13,
 }
 
 #[contract]
@@ -239,6 +240,9 @@ impl OjaOrbit {
         if m.open_advance != advance_id {
             return Err(Error::NoAdvance);
         }
+        if lender == m.owner {
+            return Err(Error::SelfFund);
+        }
         token::Client::new(&env, &m.usdc).transfer(&lender, &m.owner, &adv.principal);
         adv.lender = lender;
         adv.funded = true;
@@ -260,7 +264,7 @@ impl OjaOrbit {
         env.storage()
             .persistent()
             .get(&DataKey::Receipt(merchant, invoice_id))
-            .ok_or(Error::DuplicateInvoice)
+            .ok_or(Error::NotFound)
     }
 
     /// Max new principal in stroops: min(ladder, 30% of volume).

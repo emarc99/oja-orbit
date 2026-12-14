@@ -49,6 +49,16 @@ const resourceServer = new x402ResourceServer(facilitator).register(
 )
 
 const app = express()
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*")
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, PAYMENT-SIGNATURE")
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED")
+  if (req.method === "OPTIONS") {
+    res.sendStatus(204)
+    return
+  }
+  next()
+})
 app.use(express.json({ limit: "1mb" }))
 app.get("/", (_req, res) => {
   res.json({

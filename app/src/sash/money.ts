@@ -1,4 +1,4 @@
-/** Mirrors contracts/oja_orbit/src/credit.rs. Amounts are stroops unless named whole USDC. */
+/** Mirrors contracts/sash/src/credit.rs. Amounts are stroops unless named whole USDC. */
 
 export const STROOPS = 10_000_000n
 export const MIN_SALES = 5

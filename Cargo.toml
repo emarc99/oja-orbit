@@ -1,5 +1,5 @@
 [workspace]
-members = ["contracts/oja_orbit"]
+members = ["contracts/sash"]
 resolver = "2"
 
 [workspace.package]

@@ -50,11 +50,11 @@ networks:
 # override them. A contract only exists on the networks it lists, so building
 # another network skips it and leaves it out of the generated clients.
 contracts:
-  oja-orbit:
+  sash:
     networks:
       local:
         type: workspace
-        source: oja_orbit
+        source: sash
       testnet:
         type: contract
-        source: CAVF4V6AI2L2XWORWDIWF55VTCTOOZGNWA5XZV2K6ZA2WWGANAURYM6M
+        source: CCCYYW5VII7NBC7XLDWN6NUCNO2J2JOTHHTJA6KHLDZZRMB4IKVFDRIE

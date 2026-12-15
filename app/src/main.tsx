@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"
 import "@stellar-scaffold/app-lib/styles.css"
 import App from "./App.tsx"
-import { OrbitProvider } from "./orbit/store.tsx"
+import { SashProvider } from "./sash/store.tsx"
 import { NotificationProvider } from "./providers/NotificationProvider.tsx"
 import { WalletProvider } from "./providers/WalletProvider.tsx"
 
@@ -23,9 +23,9 @@ createRoot(document.getElementById("root") as HTMLElement).render(
 			<QueryClientProvider client={queryClient}>
 				<WalletProvider>
 					<BrowserRouter>
-						<OrbitProvider>
+						<SashProvider>
 							<App />
-						</OrbitProvider>
+						</SashProvider>
 					</BrowserRouter>
 				</WalletProvider>
 			</QueryClientProvider>

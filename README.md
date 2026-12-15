@@ -1,4 +1,4 @@
-# Òjà Orbit
+# Sash
 
 Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough receipts unlock a credit ladder. A funded advance takes a fixed cut of the next sales until it is repaid. Invoices can be priced in NGN, and an invoice total is accepted only when code recomputes the same number the model proposed.
 
@@ -6,7 +6,7 @@ Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough r
 
 | Piece | Status |
 | --- | --- |
-| `contracts/oja_orbit` — init, pay, ladder, fund, auto-repay, `quote_oracle` | Tested, and deployed on testnet: [`CAVF4V…YM6M`](https://stellar.expert/explorer/testnet/contract/CAVF4V6AI2L2XWORWDIWF55VTCTOOZGNWA5XZV2K6ZA2WWGANAURYM6M). A live `quote_oracle` of 1600 EUR returned `17206400000` stroops. The same call for NGN failed closed (error 14) because testnet Reflector has no NGN price. |
+| `contracts/sash` — init, pay, ladder, fund, auto-repay, `quote_oracle` | Tested, and deployed on testnet: [`CCCYYW…DRIE`](https://stellar.expert/explorer/testnet/contract/CCCYYW5VII7NBC7XLDWN6NUCNO2J2JOTHHTJA6KHLDZZRMB4IKVFDRIE). `terms` returns `[5, 3, 2000, 500]`. |
 | Desk UI (`/`, `/desk`, `/credit`, `/advance`, `/extract`, `/attack`) | Local ledger using the same math. Not yet calling a deployed contract. |
 | NGN quote | Manual rate in the desk, plus the same median-of-five ceil used for a Reflector `prices` read. Testnet fiat `lastprice(NGN)` is null. Mainnet NGN is live. |
 | Invoice extract | `server/extract.mjs` charges `$0.01` testnet USDC through the OpenZeppelin x402 facilitator, asks Gemini for lines, and accepts the total only when code recomputes the same number. Unpaid calls return `402`. |
@@ -14,8 +14,8 @@ Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough r
 ## How to run
 
 ```powershell
-cargo test -p oja_orbit
-node --experimental-strip-types app/src/orbit/money.test.ts
+cargo test -p sash
+node --experimental-strip-types app/src/sash/money.test.ts
 npm install --ignore-scripts
 npm run dev --workspace @stellar-scaffold/ui-react
 npm install --ignore-scripts --workspaces=false --prefix server

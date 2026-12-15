@@ -1,9 +1,9 @@
 import { useState } from "react"
-import { quoteUsdc, STALE_MS } from "../orbit/money"
-import { usdc, useOrbit } from "../orbit/store"
+import { quoteUsdc, STALE_MS } from "../sash/money"
+import { usdc, useSash } from "../sash/store"
 
 export default function Desk() {
-	const orbit = useOrbit()
+	const sash = useSash()
 	const [payer, setPayer] = useState("Aisha")
 	const [ngn, setNgn] = useState("4250")
 	const [rate, setRate] = useState("1600")
@@ -14,7 +14,7 @@ export default function Desk() {
 		try {
 			const ageMs = Number(age) * 60 * 1000
 			const quoted = quoteUsdc(BigInt(ngn), BigInt(rate), ageMs)
-			setNote(orbit.pay(payer, quoted, BigInt(ngn)))
+			setNote(sash.pay(payer, quoted, BigInt(ngn)))
 		} catch (err) {
 			setNote(err instanceof Error ? err.message : "Quote failed")
 		}
@@ -65,7 +65,7 @@ export default function Desk() {
 						</tr>
 					</thead>
 					<tbody>
-						{orbit.desk.sales.map((sale) => (
+						{sash.desk.sales.map((sale) => (
 							<tr key={sale.id}>
 								<td className="mono">{sale.id}</td>
 								<td>{sale.payer}</td>

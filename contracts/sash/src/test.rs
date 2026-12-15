@@ -10,7 +10,7 @@ use soroban_sdk::{
 fn setup() -> (Env, Address, Address, Address, Address) {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register(OjaOrbit, ());
+    let contract_id = env.register(Sash, ());
     let owner = Address::generate(&env);
     let payer_a = Address::generate(&env);
     let payer_b = Address::generate(&env);
@@ -24,7 +24,7 @@ fn setup() -> (Env, Address, Address, Address, Address) {
     StellarAssetClient::new(&env, &usdc).mint(&payer_b, &(1_000 * STROOPS));
     StellarAssetClient::new(&env, &usdc).mint(&payer_c, &(1_000 * STROOPS));
     StellarAssetClient::new(&env, &usdc).mint(&lender, &(1_000 * STROOPS));
-    let client = OjaOrbitClient::new(&env, &contract_id);
+    let client = SashClient::new(&env, &contract_id);
     client.init_merchant(&owner, &String::from_str(&env, "Stall 04"), &usdc);
     (env, contract_id, owner, usdc, lender)
 }
@@ -43,7 +43,7 @@ fn payers(env: &Env) -> (Address, Address, Address) {
 fn rejects_self_pay_and_duplicate() {
     let env = Env::default();
     env.mock_all_auths();
-    let id = env.register(OjaOrbit, ());
+    let id = env.register(Sash, ());
     let owner = Address::generate(&env);
     let buyer = Address::generate(&env);
     let admin = Address::generate(&env);
@@ -51,7 +51,7 @@ fn rejects_self_pay_and_duplicate() {
     let asset = StellarAssetClient::new(&env, &usdc);
     asset.mint(&owner, &(100 * STROOPS));
     asset.mint(&buyer, &(100 * STROOPS));
-    let c = OjaOrbitClient::new(&env, &id);
+    let c = SashClient::new(&env, &id);
     c.init_merchant(&owner, &String::from_str(&env, "A"), &usdc);
     let err = c.try_pay_invoice(&owner, &owner, &STROOPS, &1, &0, &0, &0);
     assert!(err.is_err());
@@ -67,7 +67,7 @@ fn ladder_stays_shut_until_gates() {
     let env = Env::default();
     env.mock_all_auths();
     env.ledger().set_timestamp(1_700_000_000);
-    let id = env.register(OjaOrbit, ());
+    let id = env.register(Sash, ());
     let owner = Address::generate(&env);
     let admin = Address::generate(&env);
     let usdc = env.register_stellar_asset_contract_v2(admin).address();
@@ -81,7 +81,7 @@ fn ladder_stays_shut_until_gates() {
     for b in buyers.iter() {
         asset.mint(b, &(50 * STROOPS));
     }
-    let c = OjaOrbitClient::new(&env, &id);
+    let c = SashClient::new(&env, &id);
     c.init_merchant(&owner, &String::from_str(&env, "B"), &usdc);
     // 4 sales, 3 payers — still short of 5 sales
     c.pay_invoice(&owner, &buyers[0], &(20 * STROOPS), &1, &0, &0, &0);
@@ -102,7 +102,7 @@ fn ladder_stays_shut_until_gates() {
 fn funded_advance_splits_the_next_sale() {
     let env = Env::default();
     env.mock_all_auths();
-    let id = env.register(OjaOrbit, ());
+    let id = env.register(Sash, ());
     let owner = Address::generate(&env);
     let lender = Address::generate(&env);
     let buyer = Address::generate(&env);
@@ -114,7 +114,7 @@ fn funded_advance_splits_the_next_sale() {
     for a in [&owner, &lender, &buyer, &extra1, &extra2] {
         asset.mint(a, &(500 * STROOPS));
     }
-    let c = OjaOrbitClient::new(&env, &id);
+    let c = SashClient::new(&env, &id);
     c.init_merchant(&owner, &String::from_str(&env, "C"), &usdc);
     let people = [&buyer, &extra1, &extra2, &buyer, &extra1];
     for (i, p) in people.iter().enumerate() {
@@ -151,8 +151,8 @@ fn preview_quote_uses_the_ledger_clock() {
     let env = Env::default();
     env.mock_all_auths();
     env.ledger().set_timestamp(1_797_267_000);
-    let id = env.register(OjaOrbit, ());
-    let c = OjaOrbitClient::new(&env, &id);
+    let id = env.register(Sash, ());
+    let c = SashClient::new(&env, &id);
     let prices = soroban_sdk::vec![
         &env,
         107_547_021_692_921,
@@ -216,8 +216,8 @@ fn quote_oracle_reads_the_feed() {
     env.mock_all_auths();
     env.ledger().set_timestamp(1_797_267_000);
     let oracle = env.register(MockFeed, ());
-    let id = env.register(OjaOrbit, ());
-    let c = OjaOrbitClient::new(&env, &id);
+    let id = env.register(Sash, ());
+    let c = SashClient::new(&env, &id);
     let quoted = c.quote_oracle(&oracle, &Symbol::new(&env, "EUR"), &1_600);
     assert_eq!(quoted, 17_207_535_501);
 }

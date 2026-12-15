@@ -1,5 +1,5 @@
 [package]
-name = "oja_orbit"
+name = "sash"
 description = "Merchant sale receipts, credit ladder, and self-repaying USDC advances"
 edition.workspace = true
 license.workspace = true

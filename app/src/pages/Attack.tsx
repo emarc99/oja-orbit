@@ -1,8 +1,8 @@
-import { quoteUsdc } from "../orbit/money"
-import { parseUsdc, useOrbit } from "../orbit/store"
+import { quoteUsdc } from "../sash/money"
+import { parseUsdc, useSash } from "../sash/store"
 
 export default function Attack() {
-	const orbit = useOrbit()
+	const sash = useSash()
 	const [log, setLog] = useState<string[]>([])
 
 	function push(line: string) {
@@ -14,10 +14,10 @@ export default function Attack() {
 			<h2>Attack</h2>
 			<p>These actions are supposed to fail.</p>
 			<div className="row">
-				<button type="button" onClick={() => push(String(orbit.pay("merchant", parseUsdc("1"), 0n)))}>
+				<button type="button" onClick={() => push(String(sash.pay("merchant", parseUsdc("1"), 0n)))}>
 					Self-pay
 				</button>
-				<button type="button" onClick={() => push(String(orbit.request(parseUsdc("1000"))))}>
+				<button type="button" onClick={() => push(String(sash.request(parseUsdc("1000"))))}>
 					Advance over cap
 				</button>
 				<button
@@ -36,13 +36,13 @@ export default function Attack() {
 				<button
 					type="button"
 					onClick={() => {
-						const verdict = orbit.extract([{ qty: 1n, unit: 10n }], 99n)
+						const verdict = sash.extract([{ qty: 1n, unit: 10n }], 99n)
 						push(verdict.ok ? "mismatch accepted" : `mismatch rejected, recomputed ${verdict.recomputed}`)
 					}}
 				>
 					Forged total
 				</button>
-				<button type="button" onClick={() => orbit.reset()}>
+				<button type="button" onClick={() => sash.reset()}>
 					Reset desk
 				</button>
 			</div>

@@ -1,5 +1,5 @@
 import { NavLink, Outlet, Route, Routes } from "react-router-dom"
-import "./orbit/orbit.css"
+import "./sash/sash.css"
 import Advance from "./pages/Advance"
 import Attack from "./pages/Attack"
 import Credit from "./pages/Credit"
@@ -28,7 +28,7 @@ function App() {
 const Shell = () => (
 	<div className="shell">
 		<header>
-			<strong>Òjà Orbit</strong>
+			<strong>Sash</strong>
 			<nav>
 				<NavLink to="/" end>
 					Market

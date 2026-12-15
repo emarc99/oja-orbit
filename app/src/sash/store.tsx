@@ -64,7 +64,7 @@ type Api = {
 
 const Ctx = createContext<Api | null>(null)
 
-export function OrbitProvider({ children }: { children: ReactNode }) {
+export function SashProvider({ children }: { children: ReactNode }) {
 	const [desk, setDesk] = useState<Desk>(empty)
 
 	const api = useMemo<Api>(() => {
@@ -174,9 +174,9 @@ export function OrbitProvider({ children }: { children: ReactNode }) {
 	return <Ctx.Provider value={api}>{children}</Ctx.Provider>
 }
 
-export function useOrbit() {
+export function useSash() {
 	const ctx = useContext(Ctx)
-	if (!ctx) throw new Error("OrbitProvider missing")
+	if (!ctx) throw new Error("SashProvider missing")
 	return ctx
 }
 

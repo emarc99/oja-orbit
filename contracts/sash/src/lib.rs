@@ -90,10 +90,10 @@ pub enum Error {
 }
 
 #[contract]
-pub struct OjaOrbit;
+pub struct Sash;
 
 #[contractimpl]
-impl OjaOrbit {
+impl Sash {
     pub fn init_merchant(env: Env, owner: Address, name: String, usdc: Address) -> Result<(), Error> {
         owner.require_auth();
         let key = DataKey::Merchant(owner.clone());
@@ -344,7 +344,7 @@ fn map_quote(err: QuoteError) -> Error {
     }
 }
 
-impl OjaOrbit {
+impl Sash {
     fn load_merchant(env: &Env, owner: &Address) -> Result<Merchant, Error> {
         env.storage()
             .persistent()

@@ -1,17 +1,17 @@
 import { useState } from "react"
-import { parseUsdc, usdc, useOrbit } from "../orbit/store"
+import { parseUsdc, usdc, useSash } from "../sash/store"
 
 export default function Advance() {
-	const orbit = useOrbit()
+	const sash = useSash()
 	const [principal, setPrincipal] = useState("10")
 	const [lender, setLender] = useState("Pool")
 	const [note, setNote] = useState("")
-	const open = orbit.desk.advances.find((a) => a.id === orbit.desk.openId)
+	const open = sash.desk.advances.find((a) => a.id === sash.desk.openId)
 
 	return (
 		<section className="panel">
 			<h2>Advance</h2>
-			<p className="mono">Cap {usdc(orbit.cap)} USDC</p>
+			<p className="mono">Cap {usdc(sash.cap)} USDC</p>
 			<div className="row">
 				<label>
 					Principal USDC
@@ -20,7 +20,7 @@ export default function Advance() {
 				<button
 					type="button"
 					onClick={() => {
-						const result = orbit.request(parseUsdc(principal))
+						const result = sash.request(parseUsdc(principal))
 						setNote(typeof result === "number" ? `Requested #${result}` : result)
 					}}
 				>
@@ -30,7 +30,7 @@ export default function Advance() {
 					Lender
 					<input value={lender} onChange={(e) => setLender(e.target.value)} />
 				</label>
-				<button type="button" onClick={() => setNote(orbit.fund(lender))}>
+				<button type="button" onClick={() => setNote(sash.fund(lender))}>
 					Fund
 				</button>
 			</div>

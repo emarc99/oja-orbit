@@ -54,10 +54,10 @@ $env:Path = "$env:USERPROFILE\bin\stellar-30;" + $env:Path
 stellar version   # expect 30.0.1
 # from parent of app root, or into empty scored dir — do NOT overwrite docs/design without care
 stellar scaffold init . --template react --package-manager npm -y
-# then add crate oja_orbit under contracts/, wire scaffold.yml
+# then add crate sash under contracts/, wire scaffold.yml
 ```
 
-Contract crate name: `oja_orbit`. Client key in `scaffold.yml`: e.g. `oja-orbit` → `ojaOrbit` export.
+Contract crate name: `sash`. Client key in `scaffold.yml`: `sash`.
 
 ## 7. Reflector / x402 gotchas (testnet)
 

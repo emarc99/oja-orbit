@@ -1,9 +1,9 @@
 import { useState } from "react"
-import type { Line } from "../orbit/money"
-import { useOrbit } from "../orbit/store"
+import type { Line } from "../sash/money"
+import { useSash } from "../sash/store"
 
 export default function Extract() {
-	const orbit = useOrbit()
+	const sash = useSash()
 	const [raw, setRaw] = useState("2 x 1500\n1 x 1250")
 	const [model, setModel] = useState("4250")
 	const [note, setNote] = useState("")
@@ -37,7 +37,7 @@ export default function Extract() {
 				const [qty, unit] = line.toLowerCase().split("x")
 				return { qty: BigInt(qty.trim()), unit: BigInt(unit.trim()) }
 			})
-		const verdict = orbit.extract(lines, BigInt(model))
+		const verdict = sash.extract(lines, BigInt(model))
 		setNote(
 			verdict.ok
 				? `Accepted. Recomputed ${verdict.recomputed}.`

@@ -7,9 +7,10 @@ Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough r
 | Piece | Status |
 | --- | --- |
 | `contracts/sash` — init, pay, ladder, fund, auto-repay, `quote_oracle` | Tested, and deployed on testnet: [`CCCYYW…DRIE`](https://stellar.expert/explorer/testnet/contract/CCCYYW5VII7NBC7XLDWN6NUCNO2J2JOTHHTJA6KHLDZZRMB4IKVFDRIE). `terms` returns `[5, 3, 2000, 500]`. |
-| Desk UI (`/`, `/desk`, `/credit`, `/advance`, `/extract`, `/attack`) | Local ledger using the same math. Not yet calling a deployed contract. |
-| NGN quote | Manual rate in the desk, plus the same median-of-five ceil used for a Reflector `prices` read. Testnet fiat `lastprice(NGN)` is null. Mainnet NGN is live. |
-| Invoice extract | `server/extract.mjs` charges `$0.01` testnet USDC through the OpenZeppelin x402 facilitator, asks Gemini for lines, and accepts the total only when code recomputes the same number. Unpaid calls return `402`. |
+| Desk UI | Browser ledger for trying the gates. `/credit` also links the testnet transactions below. |
+| On-chain loop | Five 20 SASH sales, a 10 SASH advance, a lender funding it, then a 50 SASH sale that paid 10 SASH to the lender and 40 to the merchant. Receipt 6 and advance 1 on the contract match that split. |
+| NGN quote | Testnet Reflector has no NGN row, so `quote_oracle(NGN)` fails closed. `preview_quote` of 4250 NGN, using five live mainnet Reflector prices, returned `30929179` stroops (about 3.09 SASH). |
+| Invoice extract | Unpaid `POST /extract` returns 402. A settled x402 payment still needs a buyer with Circle testnet USDC. The faucet is captcha-gated. |
 
 ## How to run
 
@@ -23,7 +24,18 @@ npm test --prefix server
 npm start --prefix server
 ```
 
-`POST http://localhost:4021/extract` without a payment returns `402` and a `PAYMENT-REQUIRED` header. The seller account `GAVOGGBZQSU5AVYWWRZSXL3GYG3DCKEHPCC6KDTMQXHDRAZONE3DLF7U` has a testnet USDC trustline.
+`POST http://localhost:4021/extract` without a payment returns `402` and a `PAYMENT-REQUIRED` header. The seller account `GAVOGGBZQSU5AVYWWRZSXL3GYG3DCKEHPCC6KDTMQXHDRAZONE3DLF7U` has a testnet USDC trustline. Its USDC balance is 0 until someone passes the Circle faucet.
+
+Settlement for the credit loop is a demo asset `SASH` issued by that account. Its Stellar asset contract is `CDGHQHBYFDZXQWQ562LLOX5KA73SG66NI7JF2BZP3ODC35NSEPCX3R4S`. Circle testnet USDC (`CBIELTK6…`) is the x402 asset. The two are not the same token.
+
+| Step | Transaction |
+| --- | --- |
+| Sale 5 (ladder unlocks) | [`73c21d71…`](https://stellar.expert/explorer/testnet/tx/73c21d71f0ec2eacce4b16a36a920dc731979989849ec719dfb98856d2ec88c3) |
+| Request 10 SASH | [`549b511a…`](https://stellar.expert/explorer/testnet/tx/549b511a08fa17ab67dbe3298eaf38c13a686aad8812bf631c10d0ef0b5898dd) |
+| Lender funds | [`1535d4bc…`](https://stellar.expert/explorer/testnet/tx/1535d4bccb2856b070eab4ee2238b03a8edead6ab297cf73a7713d3ec2024748) |
+| Next sale, 20% to lender | [`350910e0…`](https://stellar.expert/explorer/testnet/tx/350910e035006d010f66f1cb41678a0395fd3712397e2a8ba7ccfa3ecffc1847) |
+
+`scripts/demo-loop.ps1` repeats the setup. `-SalesOnly` skips minting when the merchant is already initialized.
 
 `npm install` needs `--ignore-scripts` on Windows. The Stellar SDK postinstall calls `yarn setup || true`, and `true` is not a Windows command.
 

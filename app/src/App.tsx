@@ -28,7 +28,7 @@ function App() {
 const Shell = () => (
 	<div className="shell">
 		<header>
-			<strong>Òjà Orbit</strong>
+			<strong>Òjà</strong>
 			<nav>
 				<NavLink to="/" end>
 					Market

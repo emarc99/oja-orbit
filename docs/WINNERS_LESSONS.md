@@ -11,7 +11,7 @@ Sources: Scaffold Stellar Hackathon (2025), Swaps & Vaults / PaltaLabs, Real-Wor
 5. **Stablecoin money paths** — Streamr (streams), SecureFlow (escrow), SAMPLED (instant pay), Afri Assets (NG market). Retail USDC + NGN fits.
 6. **Avoid crowded ZK/privacy lead** unless that’s the whole product (Wraith et al. already own that lane).
 
-## Closest cousins to Òjà
+## Closest cousins to Òjà Orbit
 
 | Project | Overlap | Differentiation |
 |---|---|---|

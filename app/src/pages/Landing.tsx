@@ -10,7 +10,11 @@ export default function Landing() {
 				<Link to="/extract">Extract</Link>
 				<Link to="/attack">Attack</Link>
 			</nav>
-			<h1>Òjà</h1>
+			<h1>
+				Òjà
+				<br />
+				Orbit
+			</h1>
 			<p>Sale-backed credit for merchants. Think in naira. Settle USDC. The next sale pays the advance back.</p>
 			<Link className="cta" to="/desk">
 				Open merchant desk

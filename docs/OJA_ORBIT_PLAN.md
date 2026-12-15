@@ -1,4 +1,4 @@
-# Òjà — Full Orbit build plan (Stellar Hacks)
+# Òjà Orbit — Full Orbit build plan (Stellar Hacks)
 
 **Status:** research plan approved in spirit; **wait until Dec 14** to scaffold. No scored application code until **2026-12-14 16:00 UTC**.  
 **Hackathon:** [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) · Deadline **2026-12-29 20:00 UTC** · Pool **$10k XLM**, top 10.  
@@ -9,7 +9,7 @@
 
 ## 1. Product one-liner
 
-**Òjà** is a merchant working-capital desk on Stellar: every USDC sale leaves an on-chain receipt; those receipts unlock a credit ladder; a lender funds an advance that **auto-repays from the next sales**; invoices can be priced in **NGN** via Reflector; an **x402-paid** AI endpoint extracts invoice fields and **code recomputes** amounts so the model cannot invent money.
+**Òjà Orbit** is a merchant working-capital desk on Stellar: every USDC sale leaves an on-chain receipt; those receipts unlock a credit ladder; a lender funds an advance that **auto-repays from the next sales**; invoices can be priced in **NGN** via Reflector; an **x402-paid** AI endpoint extracts invoice fields and **code recomputes** amounts so the model cannot invent money.
 
 Not invoice factoring (InvoFi / AnchorFlow / TrusTrove). Those tokenize B2B invoices for LP pools. We are **POS → receipts → ladder → self-repaying advance**, with Nigeria FX and agent-paid AI — your Òjà DNA on Soroban.
 

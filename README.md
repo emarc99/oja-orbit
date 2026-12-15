@@ -1,4 +1,4 @@
-# Òjà
+# Òjà Orbit
 
 Merchant working-capital desk on Stellar. A USDC sale leaves a receipt. Enough receipts unlock a credit ladder. A funded advance takes a fixed cut of the next sales until it is repaid. Invoices can be priced in NGN, and an invoice total is accepted only when code recomputes the same number the model proposed.
 
